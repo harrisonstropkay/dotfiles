@@ -1,5 +1,10 @@
 {
   "cleanupPeriodDays": 3650,
+  "env": {
+    "CLAUDE_CODE_USE_VERTEX": "1",
+    "ANTHROPIC_VERTEX_PROJECT_ID": "lightwell-devel",
+    "CLOUD_ML_REGION": "global"
+  },
   "permissions": {
     "defaultMode": "bypassPermissions",
     "additionalDirectories": [
@@ -7,18 +12,7 @@
       "/home"
     ]
   },
-  "model": "claude-opus-4-8",
-  "statusLine": {
-    "type": "command",
-    "command": "python3 ~/.claude/statusline.py"
-  },
-  "effortLevel": "high",
-  "tui": "fullscreen",
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "auto",
-  "editorMode": "normal",
-  "verbose": false,
-  "fileCheckpointingEnabled": true,
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -42,5 +36,21 @@
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python3 ~/.claude/statusline.py"
+  },
+  "effortLevel": "high",
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "auto",
+  "editorMode": "normal",
+  "verbose": false,
+  "fileCheckpointingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "low"
+    }
   }
 }
