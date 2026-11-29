@@ -1,0 +1,12 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Set the login shell once per machine; leave the current shell running.
+set -euo pipefail
+
+username=$(/usr/bin/id -un)
+current_shell=$(/usr/bin/dscl . -read "/Users/$username" UserShell)
+if [ "$current_shell" != "UserShell: /bin/bash" ]; then
+    echo "Setting login shell to /bin/bash (may request your Mac password)."
+    /usr/bin/chsh -s /bin/bash
+fi
+{{ end -}}

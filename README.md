@@ -19,6 +19,9 @@ in the repo). Everything else — Homebrew, `age`/`jq`/`tmux`
 (`.chezmoidata/packages.yaml`), and the tmux plugins under `~/.tmux/plugins`
 (`.chezmoiexternal.toml`) — is installed automatically by step 2.
 
+On macOS, setup also sets Bash as your login shell and offers LaTeX (10–12 GB).
+On existing machines, run `chezmoi init --apply` (`--prompt` to ask again).
+
 Edit config files:
 
 ```sh

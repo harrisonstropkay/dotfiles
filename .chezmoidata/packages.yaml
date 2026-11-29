@@ -7,3 +7,7 @@ packages:
     - age   # required to decrypt this repo's encrypted files
     - jq    # required by tmux-assistant-resurrect save/restore scripts
     - tmux
+  latex:
+    darwin:
+      casks:
+        - mactex-no-gui # full TeX Live; no bundled GUI editors

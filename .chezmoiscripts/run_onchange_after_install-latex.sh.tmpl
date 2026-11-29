@@ -1,0 +1,26 @@
+{{- $features := get . "features" | default dict -}}
+{{- if and (eq .chezmoi.os "darwin") (get $features "latex" | default false) -}}
+#!/bin/bash
+# Optional macOS LaTeX group. Runs only when this rendered script changes.
+# Homebrew is installed by the shared run-before package script.
+set -euo pipefail
+
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$brew_bin" ]; then
+        eval "$("$brew_bin" shellenv)"
+        break
+    fi
+done
+
+{{ range .packages.latex.darwin.casks -}}
+if ! brew list --cask --versions {{ . | quote }} >/dev/null 2>&1; then
+    brew install --cask {{ . | quote }}
+fi
+{{ end -}}
+
+# Verify the tools for papers, slides, and bibliographies are available.
+/Library/TeX/texbin/latexmk -v
+/Library/TeX/texbin/pdflatex --version
+/Library/TeX/texbin/kpsewhich beamer.cls
+/Library/TeX/texbin/biber --version
+{{ end -}}
