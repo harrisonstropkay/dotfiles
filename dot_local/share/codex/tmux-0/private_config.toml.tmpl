@@ -1,0 +1,5 @@
+{{- $config := include "dot_codex/private_config.toml" | fromToml -}}
+[projects.{{ printf "%s/lightwell/worktrees/validated-build-pipeline/pnc-pipeline" .chezmoi.homeDir | quote }}]
+trust_level = "untrusted"
+
+{{ dict "tui" (pick $config.tui "status_line" "status_line_use_colors" "screen_reader_detection_done") | toToml -}}
