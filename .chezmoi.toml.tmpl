@@ -1,12 +1,5 @@
-{{- $latex := false -}}
-{{- if eq .chezmoi.os "darwin" -}}
-{{-   $latex = promptBoolOnce . "features.latex" "Install LaTeX for academic documents and Beamer slides [y/N]" false -}}
-{{- end -}}
 encryption = "age"
 
 [age]
     identity = "{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt"
     recipient = "age174nvtj5gfpar5v894t4ar3krq94nzm8p4wdy5cdum7cugzl05y2qlsxhu6"
-
-[data.features]
-    latex = {{ $latex }}
